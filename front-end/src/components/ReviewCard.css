@@ -1,0 +1,75 @@
+.review-card {
+    background: #333333;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    position: relative;
+    border: 1px solid #404040;
+}
+
+.review-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 165, 0, 0.1);
+}
+
+.review-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: orange;
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.review-card:hover::before {
+    transform: scaleX(1);
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #404040;
+}
+
+.review-header h4 {
+    color: orange;
+    font-size: 1.2rem;
+    margin: 0;
+    font-weight: bold;
+}
+
+.stars {
+    color: orange;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+}
+
+.review-comment {
+    color: #ddd;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    font-size: 1rem;
+}
+
+.review-date {
+    color: #aaa;
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+.stars::after {
+    content: '☆☆☆☆☆';
+    color: #555;
+}
+
+.stars[style*="★"]::after {
+    display: none;
+}
